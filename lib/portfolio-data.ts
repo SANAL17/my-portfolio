@@ -35,8 +35,6 @@ export const profile = {
     "Full Stack Developer with 2+ years of experience building scalable web applications, ERP systems, and modern business solutions.",
   location: "Dubai, UAE",
   email: "sanalk2003@gmail.com",
-  resumeUrl:
-    "https://drive.google.com/file/d/1L_4i_-I2RHNdOzfQFO3UXTCYHgwQF8y0/view?pli=1",
   socials: {
     github: "https://github.com/SANAL17",
     linkedin: "https://www.linkedin.com/in/sanal-k-424aa02a4/",
@@ -57,8 +55,6 @@ export const navItems = [
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Experience", id: "experience" },
-  // { label: "Projects", id: "projects" },
-  // { label: "Resume", id: "resume" },
   { label: "Contact", id: "contact" },
 ];
 
@@ -251,108 +247,6 @@ export const experiences: Experience[] = [
   },
 ];
 
-export type Project = {
-  name: string;
-  kind: "layers" | "car" | "globe";
-  summary: string;
-  highlights: string[];
-  details: string[];
-  tech: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-};
-
-export const projects: Project[] = [
-  {
-    name: "Multi-Tenant Business Management Platform",
-    kind: "layers",
-    summary:
-      "A multi-tenant ERP platform with dashboards, financial reporting, and transaction workflows.",
-    highlights: ["ERP", "Multi-Tenant", "100+ Clients"],
-    details: [
-      "Optimized and scaled responsive frontend modules for ERP workflows, enabling adoption by 100+ client businesses.",
-      "Created dynamic dashboards, financial reports, and interactive transaction views using React and Tailwind CSS.",
-      "Collaborated with QA and DevOps teams to execute 100+ end-to-end UI integration tests, ensuring seamless release cycles.",
-    ],
-    tech: ["React", "Tailwind CSS", "REST APIs"],
-  },
-  {
-    name: "Vehicle Service Management Platform",
-    kind: "car",
-    summary:
-      "Role-based service operations platform with scheduling, job allocation, and analytics.",
-    highlights: ["RBAC", "Real-Time Tracking", "Analytics"],
-    details: [
-      "Designed and delivered role-based dashboards for employees, managers, and administrators.",
-      "Built interactive calendars and job allocation views to improve scheduling efficiency.",
-      "Introduced analytics dashboards for data-driven decisions.",
-    ],
-    tech: ["React", "Dashboards", "RBAC"],
-  },
-  {
-    name: "Product Showcasing & Corporate Websites",
-    kind: "globe",
-    summary: "Responsive, visually engaging corporate and product websites.",
-    highlights: ["Branding", "Responsive UI", "SEO"],
-    details: [
-      "Built and deployed responsive, visually engaging corporate websites.",
-      "Applied modern UI/UX best practices ensuring cross-device compatibility.",
-    ],
-    tech: ["Responsive UI", "SEO", "UI/UX"],
-  },
-];
-
-export type ServiceKey =
-  | "fullstack"
-  | "frontend"
-  | "backend"
-  | "api"
-  | "database"
-  | "responsive";
-
-export const services: {
-  key: ServiceKey;
-  title: string;
-  description: string;
-}[] = [
-  {
-    key: "fullstack",
-    title: "Full Stack Web Development",
-    description:
-      "End-to-end web applications with scalable frontends, backend APIs, and efficient database integrations.",
-  },
-  {
-    key: "frontend",
-    title: "Frontend Development",
-    description:
-      "Responsive, pixel-perfect interfaces in React and Next.js with reusable, maintainable component architecture.",
-  },
-  {
-    key: "backend",
-    title: "Backend Development",
-    description:
-      "Server-side logic with Node.js and Express that keeps business workflows reliable and secure.",
-  },
-  {
-    key: "api",
-    title: "REST API Development",
-    description:
-      "Clean, well-structured REST APIs and seamless integration of APIs with frontend state.",
-  },
-  {
-    key: "database",
-    title: "Database Integration",
-    description:
-      "Data modelling and integration with MongoDB and MySQL for CRUD-heavy business applications.",
-  },
-  {
-    key: "responsive",
-    title: "Responsive Web Design",
-    description:
-      "Cross-device layouts that look sharp and stay fast on mobile, tablet, and desktop.",
-  },
-];
-
 export const strengths = [
   "Reusable component architecture",
   "Data-heavy dashboards & forms",
@@ -362,40 +256,3 @@ export const strengths = [
   "Cross-team collaboration",
 ];
 
-export const achievements = [
-  "Frontend modules adopted by 100+ client businesses",
-  "Reduced frontend code duplication by 30% with reusable components",
-  "Cut UI and state-related issues by 25%",
-  "Accelerated feature delivery by 20% through close team collaboration",
-  "Executed 100+ end-to-end UI integration tests with QA and DevOps",
-];
-
-/** Add your education here; the section renders only when entries exist. */
-export const education: { degree: string; school: string; period: string }[] =
-  [];
-
-export const exProjects = [
-  {
-    name: "NexProject",
-    category: "Project Management System",
-    description:
-      "Developed QA/QC workflows, drag-and-drop task management, dashboards, work items and version management.",
-    image: "/images/projects/nexproject.png",
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    name: "SewNex",
-    category: "POS & Business Management",
-    description:
-      "Worked on POS functionality, product variants and POS v2 interfaces.",
-    image: "/images/projects/sewnex.png",
-    tech: ["React", "TypeScript", "REST API"],
-  },
-  {
-    name: "6NexD",
-    category: "Business Application",
-    description: "Implemented frontend functionality for job card management.",
-    image: "/images/projects/6nexd.png",
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-  },
-];

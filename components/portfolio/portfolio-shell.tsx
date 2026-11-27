@@ -8,9 +8,6 @@ import { Hero } from './hero'
 import { About } from './about'
 import { Skills } from './skills'
 import { ExperienceSection } from './experience'
-import { Projects } from './projects'
-import { Resume } from './resume'
-import { Services } from './services'
 import { Contact } from './contact'
 import { Footer } from './footer'
 
@@ -66,9 +63,6 @@ export function PortfolioShell() {
         <About />
         <Skills />
         <ExperienceSection />
-        {/* <Projects /> */}
-        {/* <Resume /> */}
-        {/* <Services /> */}
         <Contact />
       </main>
       <Footer />

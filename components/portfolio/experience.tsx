@@ -4,7 +4,6 @@ import { useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, CalendarDays, ChevronDown, MapPin } from 'lucide-react'
 import { experiences } from '@/lib/portfolio-data'
-import { SectionHeading } from './motion-primitives'
 import Image from 'next/image'
 import RibbonGlow from './RibbonGlow'
 

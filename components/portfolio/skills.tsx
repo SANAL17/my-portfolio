@@ -1,17 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Anton } from 'next/font/google'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { skills, type SkillCategory } from '@/lib/portfolio-data'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight } from 'lucide-react'
-
-const display = Anton({
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-})
 
 const categories: ('All' | SkillCategory)[] = [
   'All',
@@ -22,52 +15,6 @@ const categories: ('All' | SkillCategory)[] = [
 ]
 
 const EASE = [0.76, 0, 0.24, 1] as const
-
-/* Letter-by-letter masked reveal */
-function AnimatedWord({
-  text,
-  baseDelay = 0,
-  outline = false,
-  reduceMotion,
-}: {
-  text: string
-  baseDelay?: number
-  outline?: boolean
-  reduceMotion: boolean | null
-}) {
-  return (
-    <span className="inline-flex" aria-hidden="true">
-      {text.split('').map((char, i) => (
-        <span
-          key={`${char}-${i}`}
-          className="inline-block overflow-hidden py-[0.04em] pr-[0.015em]"
-        >
-          <motion.span
-            initial={reduceMotion ? false : { y: '115%' }}
-            animate={{ y: 0 }}
-            transition={{
-              duration: 1.1,
-              delay: baseDelay + i * 0.07,
-              ease: EASE,
-            }}
-            whileHover={outline ? { color: '#ffffff' } : { color: '#a3a3a3' }}
-            style={
-              outline
-                ? {
-                  color: 'rgba(255,255,255,0)',
-                  WebkitTextStroke: '2px #ffffff',
-                }
-                : { color: '#ffffff' }
-            }
-            className="inline-block cursor-default transition-colors duration-300"
-          >
-            {char}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  )
-}
 
 export function Skills() {
   const [active, setActive] = useState<(typeof categories)[number]>('All')

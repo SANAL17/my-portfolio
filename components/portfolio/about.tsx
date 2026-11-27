@@ -10,19 +10,15 @@ import {
   useReducedMotion,
 } from 'framer-motion'
 import {
-  ArrowDown,
   ArrowUpRight,
-  Code,
   Sparkle,
 } from '@phosphor-icons/react'
 
-import { profile, skills, strengths } from '@/lib/portfolio-data'
+import { profile, strengths } from '@/lib/portfolio-data'
 
 import {
   Counter,
   Reveal,
-  fadeUp,
-  stagger,
 } from './motion-primitives'
 import Image from 'next/image'
 import { useRef } from 'react'
