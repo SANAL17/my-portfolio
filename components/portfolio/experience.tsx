@@ -6,6 +6,7 @@ import { ArrowUpRight, CalendarDays, ChevronDown, MapPin } from 'lucide-react'
 import { experiences } from '@/lib/portfolio-data'
 import Image from 'next/image'
 import RibbonGlow from './RibbonGlow'
+import PersonalProject from './PersonalProjects'
 
 export function ExperienceSection() {
   const [expandedProjectSections, setExpandedProjectSections] = useState<string[]>([]);
@@ -418,7 +419,11 @@ export function ExperienceSection() {
             </motion.li>
           ))}
         </ol>
+        {/* Lates project */}
 
+        <div className=''>
+          <PersonalProject />
+        </div>
       </div>
     </section>
   )
