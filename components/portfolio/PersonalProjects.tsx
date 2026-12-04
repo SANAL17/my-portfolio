@@ -118,8 +118,6 @@ export default function PersonalProject() {
                 SMARTTASK AI
               </span>
             </div>
-
-
             {/* Project information */}
             <div className="flex flex-col justify-center
       p-6 sm:p-8 lg:p-12">
