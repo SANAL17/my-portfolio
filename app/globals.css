@@ -1,13 +1,8 @@
+/* Fonts now come from next/font in layout.tsx (see step 5). No @import url() here. */
 
-/* ========================================
-   FONTS
-======================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -93,6 +88,9 @@
   --brand-2: #8b5cf6;
 
   --radius: 0.875rem;
+
+  /* Anton is loaded by next/font and exposed as --font-anton */
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
 }
 
 /* ========================================
@@ -111,7 +109,8 @@
 
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
+    overflow-x: hidden; /* fallback for old browsers */
+    overflow-x: clip; /* preferred: doesn't create a scroll container */
   }
 
   ::selection {
@@ -130,59 +129,53 @@
     #a9b8ff 40%,
     #8b5cf6 100%
   );
-
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 /* ========================================
-   EDITORIAL PORTFOLIO HERO
+   EDITORIAL HERO
 ======================================== */
 
 .editorial-hero {
   position: relative;
-
   width: 100%;
   height: 100svh;
   min-height: 600px;
-
   overflow: hidden;
-
   isolation: isolate;
-
+  contain: layout paint; /* repaints inside the hero never affect the rest of the page */
   background: #000;
   color: #fff;
 }
 
-/* ========================================
-   ABSTRACT BACKGROUND SHAPES
-======================================== */
-
+/* Static decorative stripes: no animation, no blend mode */
 .editorial-svg {
   position: absolute;
   inset: 0;
-
   display: block;
-
   width: 100%;
   height: 100%;
-
-  overflow: visible;
-
-  transform-origin: center;
-
-  animation: editorial-drift 20s ease-in-out infinite alternate;
 }
 
-@keyframes editorial-drift {
-  0% {
-    transform: scale(1);
-  }
+/*
+  Black copy of the headline, clipped to the stripe shapes.
+  This replaces mix-blend-mode: difference with the same visual result.
+  The clip path is defined in hero.tsx (#editorial-stripe-clip).
+*/
+.editorial-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  -webkit-clip-path: url(#editorial-stripe-clip);
+  clip-path: url(#editorial-stripe-clip);
+}
 
-  100% {
-    transform: scale(1.025) translateX(-0.4%);
-  }
+.editorial-ink .editorial-title,
+.editorial-ink .editorial-eyebrow {
+  color: #000;
 }
 
 /* ========================================
@@ -190,141 +183,59 @@
 ======================================== */
 
 .editorial-brand {
-  font-family: 'Anton', sans-serif;
-
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 400;
-
   line-height: 1.1;
   letter-spacing: 0.025em;
-
   color: #fff;
 }
 
 .editorial-location {
   margin-top: 4px;
-
-  font-family: 'Anton', sans-serif;
-
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 400;
-
   letter-spacing: 0.025em;
-
   color: rgb(255 255 255 / 55%);
 }
 
 /* ========================================
-   MAIN HEADLINE
+   HEADLINE
 ======================================== */
-
-.editorial-heading {
-  width: 100%;
-  margin-top: 10px;
-}
-
-.editorial-line-mask {
-  width: 100%;
-
-  overflow: visible;
-}
 
 .editorial-title {
   display: block;
-
   width: max-content;
   max-width: none;
-
   margin: 0;
   padding: 0;
-
-  font-family: 'Anton', sans-serif;
-
+  font-family: var(--font-display);
   font-size: clamp(8rem, 15vw, 15rem);
   font-weight: 400;
-
   line-height: 0.96;
   letter-spacing: -0.025em;
-
   white-space: nowrap;
-
   color: #fff;
-
-  /* Important: do not apply difference to text */
-
-  mix-blend-mode: normal;
-
   transform-origin: left center;
+  user-select: none;
+  /* no will-change here: framer-motion promotes layers only while animating */
+}
 
-  will-change: transform, opacity;
-
+.editorial-eyebrow {
+  position: relative;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  color: #fff;
   user-select: none;
 }
 
 /* ========================================
-   EYEBROW
-======================================== */
-
-.editorial-eyebrow {
-  position: relative;
-
-  margin-bottom: 12px;
-
-  font-family: 'Anton', sans-serif;
-
-  font-size: clamp(1.2rem, 2vw, 2rem);
-  font-weight: 400;
-
-  line-height: 1.1;
-  letter-spacing: 0.015em;
-
-  color: #fff;
-
-  mix-blend-mode: normal;
-}
-
-/* ========================================
-   DIAGONAL STRIPE
-   AUTOMATIC BLACK TEXT INTERSECTION
-======================================== */
-
-.editorial-stripe-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-
-  mix-blend-mode: difference;
-}
-
-.editorial-svg {
-  position: absolute;
-  inset: 0;
-
-  display: block;
-  width: 100%;
-  height: 100%;
-
-  overflow: visible;
-
-  transform-origin: center;
-  animation: editorial-drift 20s ease-in-out infinite alternate;
-}
-
-.editorial-invert-shape {
-  fill: #ffffff; /* must be pure white for a clean black result */
-}
-
-/* Keep headline normal */
-
-.editorial-title,
-.editorial-eyebrow {
-  color: #ffffff;
-  mix-blend-mode: normal;
-}
-
-/* ========================================
-   RESPONSIVE - TABLET
+   RESPONSIVE
 ======================================== */
 
 @media (max-width: 900px) {
@@ -335,15 +246,7 @@
   .editorial-title {
     font-size: clamp(5rem, 14.5vw, 9rem);
   }
-
-  .editorial-heading {
-    margin-top: 12px;
-  }
 }
-
-/* ========================================
-   RESPONSIVE - MOBILE
-======================================== */
 
 @media (max-width: 600px) {
   .editorial-hero {
@@ -353,13 +256,8 @@
 
   .editorial-title {
     font-size: 14vw;
-
     line-height: 1;
     letter-spacing: -0.015em;
-  }
-
-  .editorial-heading {
-    margin-top: 12px;
   }
 
   .editorial-eyebrow {
@@ -373,34 +271,12 @@
   .editorial-location {
     font-size: 13px;
   }
-
-  .editorial-svg {
-    animation-duration: 25s;
-  }
 }
 
 /* ========================================
-   REDUCED MOTION
+   ABOUT BACKGROUND
+   (paused automatically when off-screen by PauseOffscreenAnimations)
 ======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .editorial-svg {
-    animation: none !important;
-  }
-}
-
 
 .about-background {
   animation: aboutFlow 30s ease-in-out infinite alternate;
@@ -421,10 +297,28 @@
   }
 }
 
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .about-background {
     animation: none;
   }
 }
 
-
+html[data-intro-seen] #intro-loader {
+  display: none;
+}
