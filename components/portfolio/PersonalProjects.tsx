@@ -51,8 +51,8 @@ export default function PersonalProject() {
             Latest Project
           </span>
 
-          <h2 className="text-3xl font-bold tracking-tight
-            text-white sm:text-5xl uppercase">
+          <h2 className="text-3xl font-black tracking-tight
+            text-white sm:text-7xl uppercase">
             Things I've <span className="text">Built.</span>
           </h2>
 
