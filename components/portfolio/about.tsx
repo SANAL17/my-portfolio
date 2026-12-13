@@ -80,9 +80,6 @@ export function About() {
       id="about"
       className="relative overflow-x-clip bg-black text-white"
     >
-
-
-
       {/* INTRODUCTION CONTENT */}
 
       <div className="relative isolate overflow-hidden border-t border-white/15 bg-[#080808]">
@@ -112,10 +109,6 @@ export function About() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50" />
 
         </div>
-
-
-
-
         <div className="relative z-10 mx-auto max-w-[1800px] px-[5%] py-24 md:py-32">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 

@@ -7,7 +7,7 @@ import { profile } from '@/lib/portfolio-data'
 const EASE = [0.22, 1, 0.36, 1] as const
 
 // Stripe wipe: tune these to taste
-const WIPE_DELAY = 0.2 // seconds after the loader lifts (text is mostly settled by 
+const WIPE_DELAY = 0.3 // seconds after the loader lifts (text is mostly settled by ~0.95s)
 const WIPE_DURATION = 1.1
 const WIPE_EASE = [0.65, 0, 0.35, 1] as const
 
