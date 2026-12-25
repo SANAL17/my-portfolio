@@ -48,7 +48,7 @@ export function About() {
     restDelta: 0.001,
   })
 
-  // Background movement
+  // Background movement design content
   const backgroundY = useTransform(
     smoothProgress,
     [0, 1],

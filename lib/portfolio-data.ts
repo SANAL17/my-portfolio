@@ -143,6 +143,7 @@ export interface ExperienceProject {
   description: string;
   image: string;
   tech: string[];
+  liveLinks: string[];
 }
 
 export interface Experience {
@@ -183,6 +184,7 @@ export const experiences: Experience[] = [
           "Developed responsive frontend modules for multi-tenant ERP workflows, including dynamic dashboards, financial reports, inventory management, and interactive transaction views. Supported 100+ client businesses and collaborated with QA and DevOps teams to improve release stability.",
         image: "/images/ERP.jpg",
         tech: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+        liveLinks: ["https://sewnex.in/", "https://6nexd.com/"],
       },
       {
         name: "Human Resource Management System",
@@ -191,6 +193,7 @@ export const experiences: Experience[] = [
           "Developed core HRMS modules covering employee profiles, attendance tracking, leave management, onboarding, offboarding, and payroll. Built reusable forms, data tables, and validation components integrated with REST APIs.",
         image: "/images/HRMS.jpg",
         tech: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+        liveLinks: [],
       },
       {
         name: "Vehicle Management System",
@@ -199,6 +202,7 @@ export const experiences: Experience[] = [
           "Developed frontend features for vehicle service operations, including job card management, service tracking, maintenance workflows, and status-based task management.",
         image: "/images/vehicle-management.jpg",
         tech: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+        liveLinks: [],
       },
     ],
   },
@@ -225,7 +229,8 @@ export const experiences: Experience[] = [
         description:
           "Developed a responsive fitness website featuring workout programs, fitness tracking, BMI calculation, progress monitoring, and health-focused features with a modern user interface.",
         image: "/images/MyFitness.png",
-        tech: ["React.js", "JavaScript", "CSS","Node.js","MongoDB"],
+        tech: ["React.js", "JavaScript", "CSS", "Node.js", "MongoDB"],
+        liveLinks: [],
       },
       {
         name: "Restaurant Website",
@@ -234,6 +239,7 @@ export const experiences: Experience[] = [
           "Designed and developed a modern restaurant website featuring an elegant food showcase, interactive image gallery, engaging landing page, and responsive layouts to enhance the dining experience.",
         image: "/images/restuarent-app.png",
         tech: ["React.js", "JavaScript", "CSS", "Responsive Design"],
+        liveLinks: [],
       },
       {
         name: "Weather Forecast Application",
@@ -242,6 +248,7 @@ export const experiences: Experience[] = [
           "Built an interactive weather application with location-based search, real-time weather information, temperature details, and weather condition updates through API integration.",
         image: "/images/weather-app.png",
         tech: ["React.js", "JavaScript", "REST API", "CSS"],
+        liveLinks: [],
       },
     ],
   },
@@ -255,4 +262,3 @@ export const strengths = [
   "Performance & responsiveness",
   "Cross-team collaboration",
 ];
-

@@ -30,9 +30,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       {/* PROJECT IMAGE */}
       <div
-        className={`relative min-h-[240px] overflow-hidden bg-[#0a0a0a] md:min-h-[340px] ${
-          imageLeft ? 'md:order-1' : 'md:order-2'
-        }`}
+        className={`relative min-h-[240px] overflow-hidden bg-[#0a0a0a] md:min-h-[340px] ${imageLeft ? 'md:order-1' : 'md:order-2'
+          }`}
       >
         <Image
           src={project.image}
@@ -53,9 +52,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* PROJECT CONTENT */}
       <div
-        className={`flex flex-col justify-center p-6 md:p-9 lg:p-12 ${
-          imageLeft ? 'md:order-2' : 'md:order-1'
-        }`}
+        className={`flex flex-col justify-center p-6 md:p-9 lg:p-12 ${imageLeft ? 'md:order-2' : 'md:order-1'
+          }`}
       >
         <div className="flex items-center gap-3">
           <span className="h-px w-8 bg-white/40" />
@@ -82,6 +80,30 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
           ))}
         </div>
+        {project.liveLinks?.length > 0 && (
+          <div className="mt-7 flex flex-wrap gap-2">
+            {project.liveLinks.map((link) => (
+              <a
+                key={link}
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 font-mono text-[10px] text-white/60 transition-all duration-300 hover:border-blue-400/40 hover:bg-blue-400/[0.08] hover:text-blue-300 hover:shadow-[0_0_15px_rgba(96,165,250,0.12)]"
+              >
+                <span>{new URL(link).hostname.replace("www.", "")}</span>
+                <svg
+                  className="h-3 w-3 opacity-50 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="M5 11L11 5M5 5h6v6" />
+                </svg>
+              </a>
+            ))}
+          </div>
+        )}
 
         <div className="mt-8 flex items-center border-t border-white/10 pt-5">
           <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
@@ -237,9 +259,8 @@ function ExperienceCard({ exp, idx }: { exp: Experience; idx: number }) {
                     {expanded ? 'Show Less' : 'View All Projects'}
 
                     <ChevronDown
-                      className={`size-4 transition-transform duration-300 ${
-                        expanded ? 'rotate-180' : 'group-hover:translate-y-1'
-                      }`}
+                      className={`size-4 transition-transform duration-300 ${expanded ? 'rotate-180' : 'group-hover:translate-y-1'
+                        }`}
                     />
                   </button>
                 </div>
